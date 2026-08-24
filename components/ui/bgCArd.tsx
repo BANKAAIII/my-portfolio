@@ -3,32 +3,78 @@ import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import ShowcaseProject from './showcaseProject';
 import { StaticImageData } from 'next/image';
 import agoraLandingPage from "../../public/agoraLandingPage.jpeg";
-import { projectsAtom } from '@/store/globalAtoms';
-import { useAtomValue } from 'jotai';
+import {  projectsAtom } from '@/store/globalAtoms';
+import { useAtom, useAtomValue } from 'jotai';
+import{ projectInterface} from  "@/store/globalAtoms"
+import { currentProjectAtomGlobal } from '@/store/globalAtoms';
+import { easeIn , easeInOut } from 'framer-motion';
+import  Image  from 'next/image';
 
+const arrowSwapVariantsUp={
+    initial:{
+        y:0,
+        transition:{
+            duration:0.3,
+            ease:easeInOut
+        }
+    },
+    animate:{
+        y:-40,
+        transition:{
+            duration:0.3,
+            ease:easeInOut
+        }
+    },
+    returning:{
+        y:40,
+        transition:{
+            duration:0
+        }
+    }
+  }
 
-interface showCaseProjectsInterface{
-    projectNo:number;
-    name: string;
-    techStack : string[];
-    shortDescription: string;
-    problemStatement: string;
-    solution: string;
-    LandingPageImage: StaticImageData;
-}
+  const arrowSwapVariantsDown={
+    initial:{
+        y:0,
+        opacity:1,
+        transition:{
+            duration:0.3,
+            ease:easeInOut
+        }
+    },
+    animate:{
+        y:40,opacity:1,
+        transition:{
+            duration:0.3,
+            ease:easeInOut
+        }
+    },
+    returning:{
+        y:-40,opacity:0,
+        transition:{
+            duration:0.01
+        }
+    }
+  }
+
+  type AnimationPhase = "initial" | "animate" | "returning" ;
 
 export default function Smooth2DCornerExpand() {
 
-  function handleProjectSwitch(index:number,setIndex:any , totalCount :number){
-    if(index > totalCount-1){
-      setindex(0);
-    } 
-    index +=1;
-    setIndex(index);
-  }
-
+  // project switch state variables
+  const projects : projectInterface[] = useAtomValue<projectInterface[]>(projectsAtom);
   const [index,setindex] = useState(0);
-  const projects = useAtomValue(projectsAtom);
+  const [currentProjectAtom, setCurrentProjectAtom] = useAtom(currentProjectAtomGlobal);
+  const [swapAnimation,setSwapAnimation] = useState<AnimationPhase>("initial");
+  
+  
+  function handleProjectSwitch(){
+    setindex( (prevIndex)=>{
+      const nextIndex =( prevIndex + 1) % projects.length;
+      setCurrentProjectAtom(projects[index]);
+      return nextIndex;
+    } )
+  }
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -73,9 +119,60 @@ export default function Smooth2DCornerExpand() {
         {/* The White Canvas background with smooth mask changes */}
         <motion.div 
           style={{ clipPath: clipPathString }}
-          className="w-full top-0 bg-black text-white flex flex-col items-center justify-center px-[6vw] " 
+          className="w-full top-0 bg-black  text-white flex flex-col items-center justify-center px-[6vw] " 
         >
-           <div className="flex w-full h-[clamp(14rem,18vw,20rem)] " />
+           <div className="flex w-full h-[clamp(14rem,18vw,20rem)]" />
+
+           {/* switching projects button */}
+           <div className="flex w-full  text-white flex-col md:flex-row font-inter font-light text-[clamp(1rem,1.3vw,1.4rem)] gap-5 md:gap-8 items-center justify-center md:justify-start" >
+              
+              <div className="opacity-[70%] " >0{currentProjectAtom?.id}/05</div>
+                <motion.button
+                  className="flex flex-wrap items-center justify-center  rounded-full  overflow-hidden flex-row "
+                  onClick={ ()=>{
+                    if(swapAnimation === "initial"){
+                      setSwapAnimation("animate");
+                      handleProjectSwitch();
+                      }
+                    }
+                  }
+                   >   
+                       
+                       <motion.div
+                       variants={arrowSwapVariantsUp}
+                       animate={swapAnimation}
+                       onAnimationComplete={()=>{
+                           if(swapAnimation === "animate"){
+                               setSwapAnimation("returning")
+                               setTimeout(()=>{
+                                   setSwapAnimation("initial")
+                               },20);
+                           }
+                       }}
+                       className="flex flex-wrap items-center justify-center "
+                           ><Image
+                           width={30}
+                           height={30}
+                           src={"/arrow.png"}
+                           alt={""}
+                           className="flex w-[clamp(1.5rem,1.5vw,3rem)] aspect-square"
+                       /></motion.div>
+                       <motion.div
+                       variants={arrowSwapVariantsDown}
+                       animate={swapAnimation}
+           
+                       
+                       className="flex flex-wrap items-center justify-center  "
+                           ><Image
+                           width={30}
+                           height={30}
+                           src={"/arrow.png"}
+                           alt={""}
+                           className="flex rotate-180 w-[clamp(1.5rem,1.5vw,3rem)] aspect-square"
+                       /></motion.div>
+                       
+                    </motion.button>
+                </div>
 
            <div className="flex flex-col w-full h-full jusitfy-start" >
             {/* switching projects button */}

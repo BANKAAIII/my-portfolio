@@ -7,7 +7,7 @@ import agoraLandingPage from "../../public/agoraLandingPage.jpeg";
 import {AnimatePresence, easeInOut, motion} from "framer-motion"
 import  Image  from 'next/image';
 import { useAtom} from 'jotai';
-import { projectsAtom } from '@/store/globalAtoms';
+import { currentProjectAtomGlobal, projectInterface, projectsAtom } from '@/store/globalAtoms';
 
 type AnimationPhase = "initial" | "animate" | "returning" ;
 
@@ -16,9 +16,9 @@ const techStackVariants ={
         opacity:0 , x:100
     },
     animate:{
-        opacity:1, x:1
+        opacity:1, x:0
     },
-    exit:{opacity:0}
+    exit:{opacity:0, x:100}
 }
 
 const arrowSwapVariantsUp={
@@ -84,7 +84,7 @@ interface showCaseProjectsInterface{
    
 }
 
-const ShowcaseProject : React.FC<showCaseProjectsInterface>  = ({
+const ShowcaseProject : React.FC<projectInterface>  = ({
     id,
     title,
     techStack,
@@ -94,9 +94,12 @@ const ShowcaseProject : React.FC<showCaseProjectsInterface>  = ({
     landingPageImage
 }) => {
 
+    // new state-variables
+    const [currentProjectAtom,setCurrentProjectAtom] = useAtom(currentProjectAtomGlobal);
+
   const [swapAnimation,setSwapAnimation] = useState<AnimationPhase>("initial");
     const [projects, setProjects] = useAtom(projectsAtom || null);
-    const [index,setindex] = useState(0);
+    const [index,setindex] = useState(1);
     const [activeProject,setActiveProject] = useState<showCaseProjectsInterface | undefined>(projects[index]);
   // project switcher
 
@@ -115,56 +118,9 @@ const ShowcaseProject : React.FC<showCaseProjectsInterface>  = ({
   
 
   return (
-    <motion.div className="flex flex-col items-center justify-center md:justify-start w-full   " >
+    <motion.div className="flex flex-col items-center justify-center md:justify-start w-full h-full  " >
         
-     {/* switching projects button */}
-     <div className="flex w-full  text-white flex-col md:flex-row font-inter font-light text-[clamp(1rem,1.3vw,1.4rem)] gap-5 md:gap-8 items-center justify-center md:justify-start" >
-        <div className="opacity-[70%]" >0{id}/05</div>
-        <motion.button
-            className="flex flex-wrap items-center justify-center  rounded-full  overflow-hidden flex-row "
-            onClick={ ()=>{
-                if(swapAnimation === "initial"){
-                    setSwapAnimation("animate");
-                    handleProjectSwitch();
-                }
-            } }
-        >   
-            
-            <motion.div
-            variants={arrowSwapVariantsUp}
-            animate={swapAnimation}
-            onAnimationComplete={()=>{
-                if(swapAnimation === "animate"){
-                    setSwapAnimation("returning")
-                    setTimeout(()=>{
-                        setSwapAnimation("initial")
-                    },20);
-                }
-            }}
-            className="flex flex-wrap items-center justify-center "
-                ><Image
-                width={30}
-                height={30}
-                src={"/arrow.png"}
-                alt={""}
-                className="flex w-[clamp(1.5rem,1.5vw,3rem)] aspect-square"
-            /></motion.div>
-            <motion.div
-            variants={arrowSwapVariantsDown}
-            animate={swapAnimation}
-
-            
-            className="flex flex-wrap items-center justify-center  "
-                ><Image
-                width={30}
-                height={30}
-                src={"/arrow.png"}
-                alt={""}
-                className="flex rotate-180 w-[clamp(1.5rem,1.5vw,3rem)] aspect-square"
-            /></motion.div>
-            
-         </motion.button>
-     </div>
+     
      {/* ProjectShowcase - heading */}
      
      <div className="flex flex-col md:flex-row items-center justify-between w-full h-full mt-[clamp(1.9rem,2vw,3rem)]" >
@@ -177,14 +133,14 @@ const ShowcaseProject : React.FC<showCaseProjectsInterface>  = ({
                 <h1 className=" flex w-full text-center md:text-start flex-wrap md:ml-[clamp(2rem,6vw,10rem)]" >Project Showcase - Displaying <br/>my best projects.</h1>
             </div>
             {/* projectMetaData */}
-            <div className="flex flex-row md:flex-row  items-center justify-center md:justify-between w-full  mt-[clamp(3.8rem,4vw,5rem)]" >
+            <div className="grid grid-cols-3 md:flex-row  items-center justify-center md:justify-between w-full  m-[clamp(3.8rem,4vw,5rem)]" >
                 <div className="flex flex-col w-full h-full items-center justify-center md:justify-start  md:w-min  " >
                     <div className="flex flex-row w-full items-center justify-center font-inter font-light md:justify-start text-[clamp(0.9rem,1vw,3rem)] mb-[clamp(0.6rem,0.8vw,2rem)] opacity-[40%]" >Project</div>
-                    <motion.div variants={{techStackVariants}} initial={"initial"} animate={"animate"} exit={"exit"} transition={{duration:0.4}} className="flex flex-row w-full items-center justify-center md:justify-start text-center  md:text-start text-[clamp(1rem,1.3vw,1.5rem)]" >{activeProject?.title}</motion.div>
+                    <motion.div variants={{techStackVariants}} initial={"initial"} animate={"animate"} exit={"exit"} transition={{duration:0.4}} className="flex flex-row w-full items-center justify-center md:justify-start text-center  md:text-start text-[clamp(1rem,1.3vw,1.5rem)]" >{currentProjectAtom?.title}</motion.div>
                 </div>
                 <div className="flex flex-col w-full h-full md:w-min items-center  justify-start  " >
                     <div className="flex flex-row w-full items-center justify-center font-inter font-light md:justify-start text-[clamp(0.9rem,1vw,3rem)] mb-[clamp(0.6rem,0.8vw,2rem)] opacity-[40%]" >Role</div>
-                    <div className="flex flex-row w-full items-center justify-center md:justify-start text-center md:text-start text-[clamp(1rem,1.3vw,1.5rem)]" >{activeProject?.techStack[0]}</div>
+                    <div className="flex flex-row w-full items-center justify-center md:justify-start text-center md:text-start text-[clamp(1rem,1.3vw,1.5rem)]" >Fullstack Developer</div>
                 </div>
                 <div className="flex flex-col w-full h-full items-center md:w-min justify-start " >
                     <div className="flex flex-row w-full items-center justify-center font-inter font-light md:justify-start text-[clamp(0.9rem,1vw,3rem)] mb-[clamp(0.6rem,0.8vw,2rem)] opacity-[40%]" >Date</div>
@@ -196,16 +152,17 @@ const ShowcaseProject : React.FC<showCaseProjectsInterface>  = ({
 
         {/* techStack */}
         <div className=" flex-col w-full h-full items-end hidden md:flex">
-                    <AnimatePresence>
+                    <AnimatePresence mode="wait">
                 {
-                    activeProject?.techStack.map((tech,index)=>{
+                    currentProjectAtom?.techStack.map((tech,index)=>{
                         return(
                             <motion.div
                                  variants={techStackVariants}
-                                 key={`${activeProject.id}-${tech}`} 
-                                 whileInView="animate"
+                                 key={`${currentProjectAtom?.id}-${tech}`} 
+                                 animate="animate"
                                  initial="initial"
-                                 transition={{duration:1,ease:"easeIn"}}
+                                 exit = "exit"
+                                 transition={{duration:1,ease:"easeInOut"}}
                                  className="pl-[clamp(2rem,4vw,5rem)] pr-[clamp(2rem,2vw,3rem)] flex items-center justify-center m-[clamp(1rem,1.2vw,1.3rem)]  border-1 rounded-full p-1.5" >
                             {tech}
                         </motion.div>)

@@ -83,7 +83,7 @@ const NavBar : React.FC<{children?:NavBarProps}> = ({children }) => {
             <motion.button
              
              whileTap={{scale:0.9 ,webkitTextFillColor:"#[#4BF573]]"}}
-             className={`${scrolled? 'hover:text-[#4BF573]' : 'bg-[#4BF573] rounded-4xl p-1 md:p-2 '} flex  flex-wrap  font-medium items-center justify-center`}
+             className={`  ${scrolled? 'hover:text-[#4BF573]' : 'bg-[#4BF573] rounded-4xl p-1 md:p-2 '} flex  flex-wrap  font-medium items-center justify-center`}
              onClick={()=>{
                 setContactMe(!contactMe)
              }} ><h1>Contact</h1></motion.button>
