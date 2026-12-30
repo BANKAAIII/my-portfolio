@@ -111,7 +111,7 @@ export default function Smooth2DCornerExpand() {
 
   return (
     // Note: Runway changed to h-[200vh] so the user has physical space to scroll!
-    <div ref={containerRef} className="relative w-full h-[100vh]  overflow-x-hidden">
+    <div ref={containerRef} className="relative w-full h-[100vh]  overflow-x-hidden ">
       
       {/* Sticky Viewport Frame */}
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden flex flex-col justify-end">

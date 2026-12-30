@@ -6,6 +6,8 @@ import { Inter } from "next/font/google";
 import NavBar from "@/components/ui/navBar";
 import Footer from "@/components/ui/footer";
 import {Provider} from "jotai";
+import ConditionalNavBar from "@/components/ui/conditionalNavBar";
+import ConditionalProjectsNavBar from "@/components/ui/conditionalNavBarProjects";
 
 
 const inter = Inter({ 
@@ -31,7 +33,8 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
     <html lang="en" className={`${josefinSans.variable} ${inter.variable}`}>
       <body>
         <Provider>
-        <NavBar />
+        <ConditionalProjectsNavBar/>
+        <ConditionalNavBar />
         <Shell>
           {children}
         </Shell>  

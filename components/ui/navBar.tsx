@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 import {AnimatePresence, easeInOut, motion} from 'framer-motion';
 import  { useAtom } from 'jotai';
 import { aboutScrollLockAtom } from '@/store/globalAtoms';
-
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -55,10 +55,47 @@ const NavBar : React.FC<{children?:NavBarProps}> = ({children }) => {
         
         }
 
+  const pathname = usePathname();
+  const [hidden, setHidden] = useState(false);
+  const lastYRef = useRef(0);
+  const tickingRef = useRef(false);
+
+  useEffect(() => {
+    lastYRef.current = window.scrollY;
+
+    const handleScroll = () => {
+      if (tickingRef.current) return;
+
+      tickingRef.current = true;
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastYRef.current;
+
+        if (currentY <= 16) {
+          setHidden(false);
+        } else if (delta > 8) {
+          // Scrolling down
+          setHidden(true);
+        } else if (delta < -8) {
+          // Scrolling up
+          setHidden(false);
+        }
+
+        lastYRef.current = currentY;
+        tickingRef.current = false;
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
 
   return(
     <>
-   <div className={` fixed z-999 flex w-full  ${scrolled && !open? "h-22 scale-[0.95]  mt-3" : " h-30 "}  items-center justify-center transition-all duration-300 ease-in-out `} >
+   <div className={`${
+        hidden ? '-translate-y-full' : 'translate-y-0'
+      } fixed z-999 flex w-full  ${scrolled && !open? "h-22 scale-[0.95]  mt-3" : " h-30 "}  items-center justify-center transition-all duration-300 ease-in-out `} >
      {/* main Div */}
      <div className={` flex flex-row w-full items-center justify-center md:justify-between   md:p-2 md:pl-[1vw] md:pr-6  h-24`} >
         
@@ -76,7 +113,7 @@ const NavBar : React.FC<{children?:NavBarProps}> = ({children }) => {
         </div>
 
         {/* navigation */}
-        <div className={` ${scrolled? 'bg-white/40 rounded-[50px] ': ''} grid grid-cols-3   md:w-[clamp(22rem,25vw,72rem)] h-[clamp(3rem,3.5vw,5rem)] text-[clamp(1rem,1vw,8rem)] font-inter items-center justify-center p-2 gap-x-[clamp(1rem,1.2vw,2rem)]`} >
+        <div className={` ${scrolled? 'bg-white/40 rounded-[50px] ': ''} grid grid-cols-3   md:w-[clamp(22rem,25vw,72rem)] h-[clamp(3rem,2.5vw,5rem)] text-[clamp(1rem,1vw,8rem)] font-inter items-center justify-center p-2 gap-x-[clamp(1rem,1.2vw,2rem)]`} >
             
             <button className={`${scrolled? "hover:scale-[1.05] duration-80":"p-3 hover:bg-black  hover:text-white "} flex   rounded-full flex-wrap   font-medium items-center justify-center `}  onClick={()=>{setOpen(!open) ; setAboutScrollLock(true) }} >About</button>
             <button className={`${scrolled? "hover:scale-[1.05] duration-80":"hover:bg-black  hover:text-white p-3"} flex flex-wrap rounded-full font-medium  items-center justify-center`} >Skills</button>
@@ -93,13 +130,14 @@ const NavBar : React.FC<{children?:NavBarProps}> = ({children }) => {
      <AnimatePresence mode="wait">
         {
             contactMe && <motion.div className="z-980 fixed inset-0 flex flex-col items-center justify-center w-screen h-screen backdrop-blur-lg" >
-                <motion.div className="relative z-100 flex-col items-center justify-between w-[85dvw] h-[60dvh] bg-[#ffffff] rounded-2xl overflow-hidden">
-                    <div className="relative z-150 flex flex-col items-center justify-start bg-purple-500 w-full h-[85%] rounded-bl-[120px] rounded-tl-2xl rounded-tr-2xl " ></div>
-                    <div className="absolute z-200 flex flex-row items-center justify-start w-full h-full bg-amber-500" >
-                        <motion.button className="flex h-full aspect-square text-3xl items-center " onClick={()=>{
-                            setContactMe(false);
-                        }} >x</motion.button>
-                    </div>
+                <motion.div className="relative z-990 grid grid-rows-[30%_50%_20%] w-[380px] h-[60dvh] bg-[#ffff88] rounded-2xl overflow-hidden">
+                   
+                   {/* background pfp */}
+                   <div className="flex w-full h-full bg-amber-600" ></div>
+                   {/* main form  */}
+                   <div className="flex w-full h-full bg-amber-300" ></div>
+                   {/* footer */}
+                   <div className="flex w-full h-full bg-amber-800" ></div>
                     
                 </motion.div>
             </motion.div>
@@ -122,14 +160,14 @@ const NavBar : React.FC<{children?:NavBarProps}> = ({children }) => {
                 <div className={`hidden md:flex w-[40vw] pointer-events-auto overscroll-contain   scrollbar-none items-center justify-end bg-black/50 flex-row h-screen `} onMouseEnter={handleHoverIn} onMouseLeave={handleHoverOut}  >
                     {
                         showClose && (
-                            <div className="flex flex-row items-center justify-center w-[20vw] min-h-screen  " >
+                            <div className="flex flex-row items-center justify-center w-[15vw] min-h-screen  " >
                                 {/* closingButton */}
                             <motion.div 
                             initial={{opacity:0 , x:70}} 
                             animate={{opacity:1, x:0}} 
                             exit={{opacity:0 , x:70 }} 
                             transition={{duration:0.2, ease:"easeInOut"}}
-                            className="flex items-center justify-center  w-[8vw] h-[8vw] rounded-full bg-black/30 text-[clamp(4rem,5vw,10rem)]   text-white  cursor-pointer" onClick={()=>{
+                            className="flex items-center justify-center  w-[6vw] h-[6vw] rounded-full bg-white/30 text-[clamp(4rem,3vw,8rem)]   text-white  cursor-pointer" onClick={()=>{
                                 setOpen(false)
                                 setShowClose(false);
                                 setAboutScrollLock(false);
