@@ -9,9 +9,12 @@ import LandingPagePart3 from '@/components/modules/landingPagePart3';
 import LandingPagePart4 from '@/components/modules/landingPagePart4';
 import LandingPagePart5 from '@/components/modules/landingPagePart5';
 import LandingPagePart6 from '@/components/modules/landingPagePart6';
+import StackLandingPage from '@/components/modules/stackLandingPage';
 
 import { aboutScrollLockAtom } from '@/store/globalAtoms';
 import { useAtomValue } from 'jotai';
+import ExpLandingPage from '@/components/modules/expLandingPage';
+import { ST } from 'next/dist/shared/lib/utils';
 
 export default function Home() {
   // Starts locked as true so greeting mounts on load
@@ -39,8 +42,11 @@ export default function Home() {
           <LandingPagePart2 />
           <LandingPagePart3 />
           <LandingPagePart4 />
+          
+          <StackLandingPage />
           <LandingPagePart5 />
           <LandingPagePart6 />
+          
         </div>
       )}
     </div>
