@@ -34,7 +34,7 @@ const INITIAL_CARDS: singleCard[] = [
 
 const StackLandingPage = () => {
   return (
-    <div className="flex w-screen min-h-screen" >
+    <div className="flex w-screen min-h-screen items-center justify-center" >
       <CardRStack totalStack={INITIAL_CARDS} />
     </div>
   )

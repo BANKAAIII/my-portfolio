@@ -69,7 +69,7 @@ const CardRStack : React.FC<cardRStackProps> = ({
   return (
     <div className="flex flex-col space-y-[5dvh] justify-center items-center mt-[5dvh] mb-[5dvh]" >
         {/* card stage : div dimensions for a card to flex into */}
-        <div className="relative flex w-100 h-120 rounded-4xl    " >
+        <div className="relative flex w-[60vw] h-[40dvh] rounded-4xl    " >
          <AnimatePresence mode="wait" initial={false}>
             {cards.map( (card,index)=>{
                 const frontCard =index === midIndex;
@@ -96,7 +96,7 @@ const CardRStack : React.FC<cardRStackProps> = ({
                         animate = {
                             isShufflingLeft
                             ? {
-                                x:[ 0 , -80 , -30 ],
+                                x:[ 0 , -40 , -30 ],
                                 y:[ 0 , -20 , 0 ],
                                 rotate:[ 0 , -10 , -5 ],
                                 scale:[ 1 , 0.95 , 0.9 ],
@@ -104,7 +104,7 @@ const CardRStack : React.FC<cardRStackProps> = ({
                             }:
                             isShufflingRight
                             ? {
-                                x:[ 0 , 80 , 30 ],
+                                x:[ 0 , 40 , 30 ],
                                 y:[ 0 , -20 , 0 ],
                                 rotate:[ 0 , 10 , 5 ],
                                 scale:[ 1 , 0.95 , 0.9 ],

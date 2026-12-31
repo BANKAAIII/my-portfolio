@@ -80,7 +80,7 @@ export default function ShuffleDemoPage() {
 
   return (
     <main className="min-h-screen">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center justify-center gap-12 px-6 py-16 lg:grid-cols-12">
         
         {/* Left Column: Page Copy & Live Trigger Metrics */}
         <div className="space-y-8 lg:col-span-5">
