@@ -81,7 +81,7 @@ const CardRStack : React.FC<cardRStackProps> = ({
                 const fanDirection = index<midIndex ? -1 : index>midIndex ? 1 : 0;
 
                 const restingRotate = frontCard? 0 : Math.min(distance*3,10)*fanDirection;
-                const restingX = frontCard? 0 : Math.min(distance*15,28)*fanDirection;
+                const restingX = frontCard? 0 : Math.min(distance*17,28)*fanDirection;
                 const restingY = frontCard? 0 : Math.min(distance*6,18)*fanDirection;
                 const restingScale = 1 - Math.min(distance*0.08,0.2);
                 const restingZIndex = frontCard
@@ -139,17 +139,17 @@ const CardRStack : React.FC<cardRStackProps> = ({
                      transition={{ duration: 0.25 }}
                      className="space-y-3"
                      >
-                         <p className="text-[clamp(0.8rem,1.2vw,4rem)] font-semibold uppercase tracking-widest text-zinc-200">
+                         <p className="text-[clamp(0.8rem,1.2vw,1.8rem)] font-semibold uppercase tracking-widest text-zinc-200">
                                 {card.subtitle}
                             </p>
-                            <h3 className="text-[clamp(1.7rem,3.5vw,10rem)] font-bold tracking-tight">
+                            <h3 className="text-[clamp(1.7rem,3.5vw,2.5rem)] font-bold tracking-tight">
                                 {card.title}
                             </h3>
-                            <p className="text-[clamp(0.8rem,1vw,4rem)] leading-relaxed text-zinc-200">
+                            <p className="text-[clamp(0.8rem,1vw,2rem)] leading-relaxed text-zinc-200">
                                 {card.content}
                          </p>
                     </motion.div>
-                    <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[clamp(0.6rem,1.2vw,4rem)] text-zinc-300">
+                    <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[clamp(0.8rem,1.2vw,4rem)] text-zinc-300">
                   <span>Card ID: {card.id}</span>
                   <span>{frontCard ? 'Active' : `Stack #${distance}`}</span>
                 </div>
