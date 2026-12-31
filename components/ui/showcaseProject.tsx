@@ -91,7 +91,8 @@ const ShowcaseProject : React.FC<projectInterface>  = ({
     shortDescription,
     problemStatement,
     solution,
-    landingPageImage
+    landingPageImage,
+    color
 }) => {
 
     // new state-variables
@@ -130,7 +131,7 @@ const ShowcaseProject : React.FC<projectInterface>  = ({
         <div className="flex w-full h-full flex-col items-center justify-between" >
             {/* showcase Title */}
             <div className="flex flex-col w-full h-full font-inter font-medium text-[clamp(1.8rem,3vw,4rem)] tracking-tight items-center justify-center" >
-                <h1 className=" flex w-full text-center md:text-start flex-wrap md:ml-[clamp(2rem,6vw,10rem)]" >Project Showcase - Displaying <br/>my best projects.</h1>
+                <h1 className=" flex w-full text-center md:text-start flex-wrap md:ml-[clamp(2rem,6vw,10rem)]" >Project Showcase - Displaying <br/><h1 className={`${currentProjectAtom?.color}`} >{currentProjectAtom?.title}</h1></h1>
             </div>
             {/* projectMetaData */}
             <div className="grid grid-cols-3 md:flex-row  items-center justify-center md:justify-between w-full  m-[clamp(3.8rem,4vw,5rem)]" >
