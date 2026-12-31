@@ -69,7 +69,7 @@ const CardRStack : React.FC<cardRStackProps> = ({
   return (
     <div className="flex flex-col space-y-[5dvh] justify-center items-center mt-[5dvh] mb-[5dvh]" >
         {/* card stage : div dimensions for a card to flex into */}
-        <div className="relative flex w-[60vw] h-[40dvh] rounded-4xl    " >
+        <div className="relative flex w-[clamp(15rem,28vw,30rem)] h-[40dvh] rounded-4xl    " >
          <AnimatePresence mode="wait" initial={false}>
             {cards.map( (card,index)=>{
                 const frontCard =index === midIndex;
@@ -139,17 +139,17 @@ const CardRStack : React.FC<cardRStackProps> = ({
                      transition={{ duration: 0.25 }}
                      className="space-y-3"
                      >
-                         <p className="text-md font-semibold uppercase tracking-widest text-zinc-200">
+                         <p className="text-[clamp(0.8rem,1.2vw,4rem)] font-semibold uppercase tracking-widest text-zinc-200">
                                 {card.subtitle}
                             </p>
-                            <h3 className="text-2xl font-bold tracking-tight">
+                            <h3 className="text-[clamp(1.7rem,3.5vw,10rem)] font-bold tracking-tight">
                                 {card.title}
                             </h3>
-                            <p className="text-sm leading-relaxed text-zinc-200">
+                            <p className="text-[clamp(0.8rem,1vw,4rem)] leading-relaxed text-zinc-200">
                                 {card.content}
                          </p>
                     </motion.div>
-                    <div className="flex items-center justify-between border-t border-white/10 pt-4 text-xs text-zinc-300">
+                    <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[clamp(0.6rem,1.2vw,4rem)] text-zinc-300">
                   <span>Card ID: {card.id}</span>
                   <span>{frontCard ? 'Active' : `Stack #${distance}`}</span>
                 </div>
