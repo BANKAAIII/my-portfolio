@@ -40,10 +40,10 @@ export default function Home() {
           }`}>
           <LandingPagePart1 />
           <LandingPagePart2 />
-          <LandingPagePart3 />
+          
           <LandingPagePart4 />
           
-          <StackLandingPage />
+          
           <LandingPagePart5 />
           <LandingPagePart6 />
           

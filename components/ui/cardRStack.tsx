@@ -139,17 +139,17 @@ const CardRStack : React.FC<cardRStackProps> = ({
                      transition={{ duration: 0.25 }}
                      className="space-y-3"
                      >
-                         <p className="text-[clamp(0.8rem,1.2vw,1.8rem)] font-semibold uppercase tracking-widest text-zinc-200">
+                         <p className="text-[clamp(0.8rem,1.2vw,1rem)] font-semibold uppercase tracking-widest text-zinc-200">
                                 {card.subtitle}
                             </p>
-                            <h3 className="text-[clamp(1.7rem,3.5vw,2.5rem)] font-bold tracking-tight">
+                            <h3 className="text-[clamp(1.7rem,3.5vw,2.2rem)] font-bold tracking-tight">
                                 {card.title}
                             </h3>
-                            <p className="text-[clamp(0.8rem,1vw,2rem)] leading-relaxed text-zinc-200">
+                            <p className="text-[clamp(0.8rem,1vw,1.5rem)] leading-relaxed text-zinc-200">
                                 {card.content}
                          </p>
                     </motion.div>
-                    <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[clamp(0.8rem,1.2vw,4rem)] text-zinc-300">
+                    <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[clamp(0.8rem,1.2vw,1.5rem)] text-zinc-300">
                   <span>Card ID: {card.id}</span>
                   <span>{frontCard ? 'Active' : `Stack #${distance}`}</span>
                 </div>

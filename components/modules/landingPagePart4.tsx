@@ -13,10 +13,10 @@ const LandingPagePart4 = () => {
         {/* desktop breakpoints */}
         <div className="hidden md:flex w-full items-center justify-center md:justify-start flex-row mt-15 md:mt-0" >
          <div className="flex flex-col items-center justify-center pt-20 md:p-20 " >
-            <ProjectNavCard title={"Lockify"} link={""}/>
-            <ProjectNavCard title={"Metawerse"} link={""} />
-            <ProjectNavCard title={"Coffee Website"} link={""} />
-            <ProjectNavCard title={"Agora-Blockchain"} link={""} />
+            <ProjectNavCard title={"Coffee Website"} link={"http://localhost:3000/pages/projects/coffeeProject"} />
+            <ProjectNavCard title={"Agora-Blockchain"} link={"http://localhost:3000/pages/projects/agoraProject"} />
+            <ProjectNavCard title={"Payment-Orchestrator"} link={"https://coffee-website-ten-eta.vercel.app/"}/>
+            <ProjectNavCard title={"Scada-Security"} link={""} />
          </div>
         </div>
         {/* mobile breakpoints */}
